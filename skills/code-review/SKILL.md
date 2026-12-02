@@ -172,7 +172,8 @@ passing relevant checks, and no actionable feedback. Use `COMMENT` for actionabl
 non-blocking feedback. A Required finding prevents approval even when the review
 event is `COMMENT`; use `REQUEST_CHANGES` only when a verified blocker also exists.
 Incomplete coverage prevents approval. For GitHub, use the fixed review body, put
-the investigation report in chat, and put finding evidence and consequences inline.
+the investigation report in chat, and put finding evidence and consequences inline
+or in the fixed body when no truthful inline anchor exists.
 
 ## 3. Deliver concise feedback
 

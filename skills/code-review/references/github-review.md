@@ -19,8 +19,8 @@ it, naming the actual affected file. Never use an unrelated line to satisfy the 
 Keep the author mention in the body, not each inline comment.
 
 Do not duplicate an existing finding merely to make a payload nonempty. If a
-finding has no truthful anchor or existing thread, retain it in chat and keep
-publication pending until the user approves a visible explanation and destination.
+finding has no truthful anchor or existing thread, include it in the fixed body
+instead of holding it in chat or posting a separate conversation comment.
 
 ## Suggested Changes
 
@@ -76,10 +76,15 @@ as private unless explicitly requested and factually supported:
 | COMMENT | Follow-up remains in the review threads. |
 
 Match singular/plural wording and actual feedback types. Use thread wording for
-existing feedback; do not imply new inlines when there are none. Add no headings,
-summaries, checklists, CI recaps, praise, limitations, or extra conversation comment.
-Keep material verification limits in chat. Only a direct user request for a
-different published format overrides this contract; ordinary posting approval does not.
+existing feedback; do not imply new inlines when there are none. When the review
+has no inline comments, write `below` in place of `inline` in the matching
+sentence. Add no headings, summaries, checklists, CI recaps, praise, limitations,
+or separate conversation comments. When a finding has no truthful inline anchor
+and no existing thread, append a brief sentence for it at the end of the body
+stating the finding, its consequence, and the required behavior. Keep those
+sentences plain and limited to such findings. Keep material verification limits
+in chat. Only a direct user request for a different published format overrides
+this contract; ordinary posting approval does not.
 
 ## Approval and Publication
 
