@@ -56,9 +56,12 @@ series smaller. When a candidate is one coherent change, one commit is correct.
 
 Stage specific paths or hunks belonging to the request. Inspect the complete staged
 diff immediately before committing; selecting paths does not exclude files already
-staged. Check for secrets and accidental generated artifacts. Preserve unrelated
-staged work; use a verified isolated commit procedure or ask when scope cannot be
-safely separated. Do not unstage someone else's work to simplify the commit.
+staged. Check for secrets and accidental generated artifacts, and remove added
+comments rejected by
+[comment discipline](../writing-clean-simple-code/references/comments.md), then
+re-stage the affected hunks. Preserve unrelated staged work; use a verified isolated
+commit procedure or ask when scope cannot be safely separated. Do not unstage
+someone else's work to simplify the commit.
 
 Write a short, concrete subject matching repository style. Add a body only when
 the reason, behavior, or tradeoff needs explanation. Base the message on the staged
@@ -77,10 +80,16 @@ result without implying unrelated working changes were included or removed.
 ## 3. Verify the delivery candidate
 
 Before opening a PR or creating a release tag, identify the exact candidate revision
-and intended destination. Confirm that the candidate contains the intended changes;
-local working changes are not part of a remote PR. Record applicable checks from
-repository instructions and CI with their commands, working directories, actual
-results, and exit codes. Include the executed test count when a test runner applies.
+and intended destination. Confirm that the candidate contains the intended changes.
+Inspect the diff for added comments rejected by
+[comment discipline](../writing-clean-simple-code/references/comments.md). A
+confirmed comment finding that the review classifies as Required blocks delivery
+until it is repaired through the authorized commit path in section 2. Optional
+comment findings do not block shipping; repair them when authorized or record the
+accepted exception. Local working changes are not part of a remote PR. Record
+applicable checks from repository instructions and CI with their commands, working
+directories, actual results, and exit codes. Include the executed test count when a
+test runner applies.
 If a check does not apply, state the reason instead of inventing a passing result.
 Keep detailed command output available, but put only reviewer-relevant results in
 the PR description.

@@ -24,8 +24,10 @@ description: >-
      is specified, give a brief, evidence-supported result and state material limits.
    - For a thread reply, usually use 1–3 sentences about that issue's fix, evidence,
      or question. Retain necessary complexity and uncertainty.
-   - For a code comment, explain non-obvious reasons, contracts, precision, or
-     workarounds. Preserve required documentation and useful type annotations.
+   - For a code comment, default to none. Read
+     [comment discipline](../writing-clean-simple-code/references/comments.md)
+     before keeping one; it defines the permitted reasons, reject list, and delete
+     test. Preserve required documentation and useful type annotations.
 4. Use links supported by the destination: Cursor citations where available,
    absolute file links in Codex, and Markdown links for GitHub/Jira. In other
    environments, use the renderer's supported link format. Fence suggested code
@@ -39,8 +41,9 @@ description: >-
 6. Verify factual claims, status, and cited locations. Distinguish planned, locally
    changed, checked, pushed, and published states. Claim completed work only when
    observed, and acknowledge meaningful mistakes plainly. During final diff
-   inspection, remove comments and headers that repeat nearby code or names;
-   retain useful reasons and required documentation.
+   inspection, remove added comments rejected by
+   [comment discipline](../writing-clean-simple-code/references/comments.md);
+   retain only the permitted reasons and required documentation or directives.
 7. Read the exact final text before showing it and again after any revision.
    Apply the strict style rules below to the exact output, including headings,
    bullets, comments, and publication drafts.
