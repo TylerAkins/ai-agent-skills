@@ -42,23 +42,20 @@ authorizes proceeding with that unmet check. Do not defer local validation to CI
 
 ## 2. Prepare and commit
 
-Before staging, plan the commits. Prefer one commit per coherent change: the
-smallest unit a reviewer could accept or revert without the others. A behavior
-change normally includes its tests and documentation. Keep unrelated changes,
-mechanical or formatting-only edits, generated artifacts, dependency updates, and
-version bumps in their own commits. Use path or hunk staging to separate them, and
-do not split by file count or arbitrary size. Follow an explicit request for a
-single commit or a specific split.
+Before staging, read [commit planning](references/commit-planning.md) and write
+the commit plan. Default to multiple commits whenever the candidate contains changes
+a reviewer could accept or revert independently. A single commit is allowed only
+when the entire candidate is one coherent change, or when the user explicitly
+requests one. "One PR" or "related files" does not make the change coherent. Follow
+an explicit request for a single commit or a specific split.
 
-Order dependent commits so each one leaves a coherent state. Do not create an
-intermediate commit that breaks the build or misleads the history just to make the
-series smaller. When a candidate is one coherent change, one commit is correct.
-
-Stage specific paths or hunks belonging to the request. Inspect the complete staged
-diff immediately before committing; selecting paths does not exclude files already
-staged. Check for secrets and accidental generated artifacts. Preserve unrelated
-staged work; use a verified isolated commit procedure or ask when scope cannot be
-safely separated. Do not unstage someone else's work to simplify the commit.
+Apply the staging gate in the reference. Inspect the complete staged diff immediately
+before committing; selecting paths does not exclude files already staged. Check for
+secrets and accidental generated artifacts, and remove added comments rejected by
+[comment discipline](../writing-clean-simple-code/references/comments.md), then
+re-stage the affected hunks. Preserve unrelated staged work; use a verified isolated
+commit procedure or ask when scope cannot be safely separated. Do not unstage
+someone else's work to simplify the commit.
 
 Write a short, concrete subject matching repository style. Add a body only when
 the reason, behavior, or tradeoff needs explanation. Base the message on the staged
@@ -71,16 +68,28 @@ unless the user explicitly requests otherwise. If a hook changes files or a comm
 fails, inspect the actual status and diff before retrying; do not assume the commit
 succeeded or amend an earlier commit to recover from a failed attempt.
 
-After committing, verify the commit contents and working state. Report the actual
-result without implying unrelated working changes were included or removed.
+After committing, verify the commit contains only its planned change and update the
+plan. Report the actual result without implying unrelated working changes were
+included or removed. Do not treat the series as complete while a planned commit
+remains uncommitted or merged into another commit.
 
 ## 3. Verify the delivery candidate
 
 Before opening a PR or creating a release tag, identify the exact candidate revision
-and intended destination. Confirm that the candidate contains the intended changes;
-local working changes are not part of a remote PR. Record applicable checks from
-repository instructions and CI with their commands, working directories, actual
-results, and exit codes. Include the executed test count when a test runner applies.
+and intended destination. Confirm that the candidate contains the intended changes
+and the planned commit series. A single commit that mixes independently acceptable
+changes is a delivery defect unless the user explicitly requested it; return to
+section 2 for an authorized split. If the candidate is already pushed, report the
+mixed commit and require explicit authorization before rewriting history; never
+force-push as an automatic repair. Inspect the diff for added comments rejected by
+[comment discipline](../writing-clean-simple-code/references/comments.md). A
+confirmed comment finding that the review classifies as Required blocks delivery
+until it is repaired through the authorized commit path in section 2. Optional
+comment findings do not block shipping; repair them when authorized or record the
+accepted exception. Local working changes are not part of a remote PR. Record
+applicable checks from repository instructions and CI with their commands, working
+directories, actual results, and exit codes. Include the executed test count when a
+test runner applies.
 If a check does not apply, state the reason instead of inventing a passing result.
 Keep detailed command output available, but put only reviewer-relevant results in
 the PR description.

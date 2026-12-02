@@ -96,11 +96,19 @@ Do not delete an extension point merely because a local search found no caller.
 Avoid defensive code for impossible states, but preserve validation at real trust
 boundaries and explicit handling of reachable failures.
 
-Add a comment only when a reader needs context the code cannot make clear, such as
-a non-obvious reason, contract, or workaround. Keep it brief and specific. Omit
-comments that restate names, steps, or nearby code. Preserve required documentation.
 Do not replace clear code with dense one-liners, nested ternaries, or elaborate
 fluent chains to make the diff shorter.
+
+### Comments
+
+Default to no comment. Keep one only for a non-obvious reason, external contract,
+precision requirement, workaround constraint, or required documentation or
+directive that the code cannot carry. Match the file's existing comment style, and
+add docblocks or annotations only where the repository already requires them.
+
+Read [comment discipline](references/comments.md) before adding or reviewing
+comments. It defines the reject list, the delete test, examples, and evaluation
+cases.
 
 ## 4. Verify behavior and comprehension
 

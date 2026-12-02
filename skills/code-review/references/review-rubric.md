@@ -16,9 +16,13 @@ contradictory source requirement.
 
 Check whether names and control flow communicate the behavior using project idioms.
 Investigate redundant branches, dead code, silent fallbacks, and comments that
-obscure an invariant. Preserve useful compatibility code and required documentation.
-Recommend simpler structure when it removes a demonstrated maintenance burden;
-shorter code is not automatically clearer code.
+obscure an invariant. Report added comments that fail the delete test in
+[comment discipline](../../writing-clean-simple-code/references/comments.md) as
+readability findings, including single restating or step-narrating comments. Do not
+restate the full category list. Treat added comment volume as a finding when the
+comments carry no reason or contract. Preserve useful compatibility code and
+required documentation. Recommend simpler structure when it removes a demonstrated
+maintenance burden; shorter code is not automatically clearer code.
 
 ## Architecture
 
