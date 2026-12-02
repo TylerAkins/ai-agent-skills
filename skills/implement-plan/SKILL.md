@@ -97,13 +97,20 @@ failure pattern. This targeted review does not replace final whole-candidate rev
 skip it for tasks whose behavior does not carry comparable risk.
 
 When committing is authorized, create local commits at coherent, verified checkpoints
-using [git-delivery](../git-delivery/SKILL.md). Each commit should capture a complete,
-reviewable change and pass applicable repository checks. Prefer checkpoints after
-completed tasks or closely related task groups rather than a fixed time or file
-count. Avoid accumulating unrelated completed tasks into one large commit. Preserve
-unrelated work and do not commit incomplete work merely to reach a checkpoint.
-Push only when separately authorized; local checkpoint commits do not require an
-immediate push or replace final whole-candidate verification and independent review.
+using [git-delivery](../git-delivery/SKILL.md) and its
+[commit planning](../git-delivery/references/commit-planning.md) rules. Write the
+commit plan before staging. Default to multiple commits. Split a task's work when it
+contains changes a reviewer could accept or revert independently; one commit is
+correct only when the whole candidate is one coherent change or the user explicitly
+requests one. Prefer checkpoints after a task or a closely related task group. Keep
+a dependent set together across tasks, and split within a task when it contains
+independently acceptable changes. Do not checkpoint on a fixed time or file count.
+Each commit should capture a complete, reviewable change and pass applicable
+repository checks. Do not collapse tasks to save time or because they share a PR.
+Preserve unrelated work and do not commit incomplete work merely to reach a
+checkpoint. Push only when separately authorized; local checkpoint commits do not
+require an immediate push or replace final whole-candidate verification and
+independent review.
 
 Before final review, inspect the complete candidate, including relevant untracked
 files, for omissions, accidental changes, and contract mismatches. Run applicable
