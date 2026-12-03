@@ -111,7 +111,7 @@ reported conditions and counts; one successful run does not establish reliabilit
 Broaden checks when affected dependencies or remaining evidence justify it.
 
 Inspect the final diff for accidental edits and temporary instrumentation. For
-consequential repairs, use [code-review](../code-review/SKILL.md) for independent
+consequential repairs, use [ai-code-review](../ai-code-review/SKILL.md) for independent
 review when available and authorized. Disclose unavailable independence; material
 later changes reopen affected checks and review coverage.
 

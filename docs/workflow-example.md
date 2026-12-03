@@ -54,7 +54,7 @@ documentation uses document checks. A failed or unavailable check remains visibl
 ## Review and repair
 
 The [implementation skill](../skills/implement-plan/SKILL.md) requires fresh,
-read-only [independent review](../skills/code-review/SKILL.md) unless you explicitly
+read-only [independent review](../skills/ai-code-review/SKILL.md) unless you explicitly
 skip it. The reviewer receives original requirements, repository instructions,
 comparison base, and the exact candidate, including relevant untracked files.
 The author's explanation is not evidence that the change is correct.

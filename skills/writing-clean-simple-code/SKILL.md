@@ -135,7 +135,7 @@ has one clear owner, and whether the result fits the repository. If a change mer
 relocates complexity or makes the path harder to follow, revise or restore only
 agent-owned edits. Do not simplify already clear code just to produce a change.
 
-Use [code-review](../code-review/SKILL.md) for independent review when warranted,
+Use [ai-code-review](../ai-code-review/SKILL.md) for independent review when warranted,
 available, and authorized. Report the concrete change, meaningful verification,
 and material limits without claiming that clean style proves correctness. Commit,
 push, and publication require explicit authorization through

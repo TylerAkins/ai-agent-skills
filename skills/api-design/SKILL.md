@@ -86,6 +86,6 @@ retry races, serialization, and compatibility as applicable. Verify actual consu
 behavior rather than only mocks or schema validity.
 
 Keep schemas, examples, and relevant documentation consistent with the final behavior.
-Use [code-review](../code-review/SKILL.md) for consequential contract review when
+Use [ai-code-review](../ai-code-review/SKILL.md) for consequential contract review when
 available and authorized. Report decisions, actual verification, and unresolved
 consumer or execution limits. Publication and Git actions require applicable authorization.

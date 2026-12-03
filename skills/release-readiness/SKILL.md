@@ -46,7 +46,7 @@ instead of inventing universal thresholds or declaring all checklist items manda
 Use [ci-cd-workflows](../ci-cd-workflows/SKILL.md) for pipeline mechanics,
 [safe-migrations](../safe-migrations/SKILL.md) for data or contract transitions,
 [test-authoring](../test-authoring/SKILL.md) for coverage gaps, and
-[code-review](../code-review/SKILL.md) for required candidate review.
+[ai-code-review](../ai-code-review/SKILL.md) for required candidate review.
 These procedures support readiness; invoking them does not establish completion.
 
 Record the candidate and target, each applicable required gate and its actual

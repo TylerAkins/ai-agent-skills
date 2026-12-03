@@ -114,7 +114,7 @@ func TestAgentAdaptersPreserveCanonicalInstructions(t *testing.T) {
 		t.Fatal(err)
 	}
 	required := map[string][]string{
-		"independent-reviewer":    {"code-review", "anti-ai-writing"},
+		"independent-reviewer":    {"ai-code-review", "anti-ai-writing"},
 		"root-cause-investigator": {"root-cause-debug", "anti-ai-writing"},
 	}
 	for _, agent := range agents {

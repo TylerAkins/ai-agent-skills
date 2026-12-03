@@ -23,7 +23,7 @@ body:
     id: scope
     attributes:
       label: Relevant skills and hosts
-      placeholder: "code-review in Codex, or a new skill for all hosts"
+      placeholder: "ai-code-review in Codex, or a new skill for all hosts"
   - type: textarea
     id: context
     attributes:

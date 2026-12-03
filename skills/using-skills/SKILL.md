@@ -42,7 +42,7 @@ not install dependencies, authorize actions, or spawn agents. Read
 | Design or substantially revise a README | [readme-design](../readme-design/SKILL.md) |
 | Write source-derived technical guides, references, or decision records | [technical-documentation](../technical-documentation/SKILL.md) |
 | Build or improve UI | [frontend-engineering](../frontend-engineering/SKILL.md) |
-| Review code, plans, or PRs | [code-review](../code-review/SKILL.md) |
+| Review code, plans, or PRs | [ai-code-review](../ai-code-review/SKILL.md) |
 | Address existing PR feedback | [address-feedback](../address-feedback/SKILL.md) |
 | Predict a reviewer's preferences | [review-lense](../review-lense/SKILL.md) |
 | Commit, push, or prepare PR descriptions | [git-delivery](../git-delivery/SKILL.md) |

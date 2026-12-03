@@ -91,7 +91,7 @@ report the missing evidence and hold cutover; continue only independent authoriz
 preparation. Do not substitute confidence for recovery evidence.
 
 Use [ci-cd-workflows](../ci-cd-workflows/SKILL.md) for staged automation and
-[code-review](../code-review/SKILL.md) for consequential migration review when
+[ai-code-review](../ai-code-review/SKILL.md) for consequential migration review when
 independence is available and authorized. A passing suite alone does not authorize
 live cutover or establish consumer readiness.
 

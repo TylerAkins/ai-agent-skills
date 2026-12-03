@@ -54,9 +54,9 @@ automatic matching and explicit `/skill-name` invocation. Native global installs
 honor an absolute `CLAUDE_CONFIG_DIR`; project installs remain in `.claude/skills`.
 
 The `claude` flavor installs a plugin loaded with `--plugin-dir` for each session.
-Plugin skills use scoped names such as `/ai-agent-skills:code-review`. A native
-`code-review` skill can shadow the bundled skill of the same name; check the
-resolved source before comparing behavior.
+Plugin skills use scoped names such as `/ai-agent-skills:ai-code-review`. The
+distinct `ai-code-review` name avoids shadowing a host's native `code-review`
+skill; check the resolved source before comparing behavior.
 
 </details>
 
