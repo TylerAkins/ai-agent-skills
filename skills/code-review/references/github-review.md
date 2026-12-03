@@ -18,8 +18,12 @@ Anchor an unchanged-file issue only on a changed line causing or participating i
 it, naming the actual affected file. Never use an unrelated line to satisfy the API.
 Keep the author mention in the body, not each inline comment.
 
+Prefix every nit with `nit:`. Present every retained nit in the draft and include it
+in the posted review unless the user removes it. Keep nits clearly non-blocking and
+do not add them where no useful improvement exists.
+
 Do not duplicate an existing finding merely to make a payload nonempty. If a
-finding has no truthful anchor or existing thread, include it in the fixed body
+finding has no truthful anchor or existing thread, include it in the review body
 instead of holding it in chat or posting a separate conversation comment.
 
 ## Suggested Changes
@@ -50,41 +54,47 @@ occurred. Include the complete suggestion text and its inline destination in the
 exact draft shown for approval. Never apply a suggestion to the candidate or PR
 branch as part of review.
 
-## Fixed Review Body
+## Review Body
 
-Resolve the PR author and authenticated poster from live metadata. Prefix the
-body with `@[author-handle]`, then append one space and exactly one matching
-sentence. Do not claim to act on behalf of another person or describe the skill
-as private unless explicitly requested and factually supported:
+Resolve the PR author and authenticated poster from live metadata. Prefix the body
+with `@[author-handle]`. Write one to three short sentences in the poster's natural
+voice. Lead with the verdict or the most important result. Include one concrete,
+verified detail when it helps the author understand the verdict, such as the behavior
+that now works or the main issue to fix. Specific acknowledgment is useful; generic
+praise is not. Keep the tone warm and direct; do not soften a finding's severity or
+evidence. Vary the wording to fit the actual change; do not paste a canned template.
+Do not post a bare status line such as `Issues to address before merging; comments
+inline.` Name the actual issue or the work that is ready. Add no headings, summaries,
+checklists, CI recaps, or material limitations, and do not post a separate
+conversation comment for review findings.
 
-| Event | Sentence |
-| --- | --- |
-| APPROVE | LGTM. |
-| REQUEST_CHANGES | One issue to address before merging; comment inline. |
-| REQUEST_CHANGES | Issues to address before merging; comments inline. |
-| REQUEST_CHANGES | Unresolved issues remain in the review threads. |
-| COMMENT | One question inline. |
-| COMMENT | Questions inline. |
-| COMMENT | One non-blocking suggestion inline. |
-| COMMENT | Non-blocking suggestions inline. |
-| COMMENT | One non-blocking issue inline. |
-| COMMENT | Non-blocking issues inline. |
-| COMMENT | Questions and non-blocking suggestions inline. |
-| COMMENT | Questions and non-blocking issues inline. |
-| COMMENT | Non-blocking issues and suggestions inline. |
-| COMMENT | Questions, non-blocking issues, and suggestions inline. |
-| COMMENT | Follow-up remains in the review threads. |
+State the feedback accurately:
 
-Match singular/plural wording and actual feedback types. Use thread wording for
-existing feedback; do not imply new inlines when there are none. When the review
-has no inline comments, write `below` in place of `inline` in the matching
-sentence. Add no headings, summaries, checklists, CI recaps, praise, limitations,
-or separate conversation comments. When a finding has no truthful inline anchor
-and no existing thread, append a brief sentence for it at the end of the body
-stating the finding, its consequence, and the required behavior. Keep those
-sentences plain and limited to such findings. Keep material verification limits
-in chat. Only a direct user request for a different published format overrides
-this contract; ordinary posting approval does not.
+- Name the feedback types and where they appear, using `inline` or `below`. Mention
+  counts only when they help the author scan the review.
+- Prefix each nit comment with `nit:`, whether it is inline or in the body. A body
+  summary can say that nits are inline, but it should still make their non-blocking
+  status clear.
+- Refer to existing review threads when the feedback is already there; do not imply
+  new comments.
+- If a finding has no truthful inline anchor and no existing thread, state it in the
+  body with its consequence and required behavior.
+
+These examples show the shape, not required wording:
+
+- APPROVE: `@author The retry now preserves the original error, and the new test covers the timeout path. This is ready.`
+- REQUEST_CHANGES: `@author The retry path drops the second failure, so the caller can hang. I left a suggested fix inline.`
+- COMMENT with one nit: `@author The pagination change matches the contract. One nit inline about the helper name; nothing blocking.`
+- COMMENT with questions and nits: `@author The new flow looks right. I left two questions and a nit inline.`
+- Existing threads: `@author I rechecked the open cache-key thread. The fix covers it; one follow-up remains below.`
+
+Match singular and plural wording, the actual feedback types, and the real
+locations. Use thread wording for existing feedback. When the review has no inline
+comments, write `below` in place of `inline`. Keep prose paragraphs continuous and let
+GitHub wrap them. Do not claim to act on behalf of another person or describe the
+skill as private unless explicitly requested and factually supported. Only a direct
+user request for a different published format overrides this contract; ordinary
+posting approval does not.
 
 ## Approval and Publication
 

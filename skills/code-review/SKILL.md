@@ -151,8 +151,13 @@ Use impact to distinguish feedback:
 - **Required:** A supported contract violation, regression, or coverage gap that
   leaves a changed contract unverified must be addressed.
 - **Optional:** A justified improvement that does not block shipping.
-- **Nit:** A minor preference, only when useful or requested.
+- **Nit:** A minor preference or polish item that is useful to the author. Report
+  supported nits by default, label each `nit:` in the draft and the posted review,
+  and keep them clearly non-blocking. Do not manufacture nits to fill a section.
 - **Question:** Intent or evidence is missing; do not present it as a confirmed defect.
+
+Present every retained nit in the draft rather than silently dropping it or moving
+it to chat. Nits do not change the verdict by themselves.
 
 Order feedback by consequence; do not manufacture nits or enforce a finding count.
 Repository conventions and facts outrank personal preferences. File size,
@@ -171,9 +176,9 @@ Choose `APPROVE` only with complete coverage, supported repository patterns,
 passing relevant checks, and no actionable feedback. Use `COMMENT` for actionable
 non-blocking feedback. A Required finding prevents approval even when the review
 event is `COMMENT`; use `REQUEST_CHANGES` only when a verified blocker also exists.
-Incomplete coverage prevents approval. For GitHub, use the fixed review body, put
-the investigation report in chat, and put finding evidence and consequences inline
-or in the fixed body when no truthful inline anchor exists.
+Incomplete coverage prevents approval. For GitHub, write the review body in the
+reviewer's voice, put the investigation report in chat, and put finding evidence and
+consequences inline or in the body when no truthful inline anchor exists.
 
 ## 3. Deliver concise feedback
 
@@ -182,8 +187,9 @@ and required behavior or correction. A test or documentation finding must name t
 uncovered behavior or incorrect claim and its consequence.
 
 In chat, summarize architectural impact, blocker proof, non-blocking Notes /
-Questions, and material limits. For local reports, use Summary, Blockers, and Notes /
-Questions; keep empty sections brief and omit routine CI recaps.
+Questions / Nits, and material limits. For local reports, use Summary, Blockers, and
+Notes / Questions / Nits; keep empty sections brief and omit routine CI recaps. Label
+nits `nit:` and keep the full draft, including every nit, in the review being approved.
 
 For GitHub reviews, follow [GitHub review delivery](references/github-review.md)
 for event selection, inline comments, suggested changes, exact body, and publication
