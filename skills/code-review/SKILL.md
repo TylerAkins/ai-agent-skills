@@ -83,12 +83,19 @@ preview environment. Check the affected flow, rendered state, and relevant conso
 or network failures. Browser checks do not prove all async interleavings; report
 unavailable safe tooling or environments as coverage limits.
 
-For GitHub, record your own findings and gaps before reading earlier reviews.
-Retrieve review bodies, every paginated thread and nested reply, and conversation
-comments. Verify prior findings against the candidate; distinguish independently
-found issues from those found through prior feedback. Deduplicate comments while
-retaining valid unresolved blockers. Partial retrieval or open-thread counts do not
-establish feedback coverage.
+For GitHub, record your own findings and gaps before reading earlier reviews, then
+build a complete feedback inventory from live metadata. Retrieve every review body,
+every paginated review thread and nested reply, review comments outside threads,
+conversation comments, and the author's responses. Include resolved, unresolved,
+outdated, and minimized threads. For each item, record its author, location, status,
+exact claim, whether the candidate addresses it, and whether it remains valid.
+Paginate until the API returns no more items; counts, badges, and UI summaries do not
+prove coverage. Verify prior findings against the candidate, distinguish independently
+found issues from those found through prior feedback, and deduplicate comments while
+retaining valid unresolved blockers. A changed line does not by itself resolve a
+thread, and a resolved thread is evidence to recheck, not proof the issue is fixed.
+Carry still-valid open blockers and unanswered questions into the verdict and the
+draft review body.
 
 ### Phase 2: Mandatory Adversarial Verification
 
@@ -143,7 +150,11 @@ Retain only supported failures, contract violations, or demonstrable maintenance
 risks introduced or exposed by the change. Maintenance risk alone is non-blocking.
 Give each finding a location, trigger, consequence, and evidence. Distinguish
 unrelated existing defects from newly activated paths. State required behavior or
-a minimal correction when known; do not invent an implementation.
+a minimal correction when known; do not invent an implementation. When the correction
+is small, self-contained, and verified, prepare a suggested change anchored to the
+exact replaced lines in the inline comment. When a suggestion would be unsafe,
+unanchorable, or incomplete, state the required behavior instead and say why no
+suggestion is offered.
 
 Use impact to distinguish feedback:
 
@@ -151,8 +162,13 @@ Use impact to distinguish feedback:
 - **Required:** A supported contract violation, regression, or coverage gap that
   leaves a changed contract unverified must be addressed.
 - **Optional:** A justified improvement that does not block shipping.
-- **Nit:** A minor preference, only when useful or requested.
+- **Nit:** A minor preference or polish item that is useful to the author. Report
+  supported nits by default, label each `nit:` in the draft and the posted review,
+  and keep them clearly non-blocking. Do not manufacture nits to fill a section.
 - **Question:** Intent or evidence is missing; do not present it as a confirmed defect.
+
+Present every retained nit in the draft rather than silently dropping it or moving
+it to chat. Nits do not change the verdict by themselves.
 
 Order feedback by consequence; do not manufacture nits or enforce a finding count.
 Repository conventions and facts outrank personal preferences. File size,
@@ -171,9 +187,15 @@ Choose `APPROVE` only with complete coverage, supported repository patterns,
 passing relevant checks, and no actionable feedback. Use `COMMENT` for actionable
 non-blocking feedback. A Required finding prevents approval even when the review
 event is `COMMENT`; use `REQUEST_CHANGES` only when a verified blocker also exists.
-Incomplete coverage prevents approval. For GitHub, use the fixed review body, put
-the investigation report in chat, and put finding evidence and consequences inline
-or in the fixed body when no truthful inline anchor exists.
+Incomplete coverage prevents approval. For GitHub, write the review body in the
+reviewer's voice, put the investigation report in chat, and put finding evidence and
+consequences inline or in the body when no truthful inline anchor exists.
+
+Before presenting any review draft, fact-check the exact text against the candidate.
+Verify every factual claim, finding severity, count, location, suggested replacement,
+verdict, and statement about existing threads or prior reviews. Correct unsupported
+text and repeat the audit until it passes. Report material unresolved limits in chat.
+For GitHub, use the [pre-publication audit](references/github-review.md#fact-check-the-exact-draft).
 
 ## 3. Deliver concise feedback
 
@@ -182,8 +204,9 @@ and required behavior or correction. A test or documentation finding must name t
 uncovered behavior or incorrect claim and its consequence.
 
 In chat, summarize architectural impact, blocker proof, non-blocking Notes /
-Questions, and material limits. For local reports, use Summary, Blockers, and Notes /
-Questions; keep empty sections brief and omit routine CI recaps.
+Questions / Nits, and material limits. For local reports, use Summary, Blockers, and
+Notes / Questions / Nits; keep empty sections brief and omit routine CI recaps. Label
+nits `nit:` and keep the full draft, including every nit, in the review being approved.
 
 For GitHub reviews, follow [GitHub review delivery](references/github-review.md)
 for event selection, inline comments, suggested changes, exact body, and publication
