@@ -143,7 +143,11 @@ Retain only supported failures, contract violations, or demonstrable maintenance
 risks introduced or exposed by the change. Maintenance risk alone is non-blocking.
 Give each finding a location, trigger, consequence, and evidence. Distinguish
 unrelated existing defects from newly activated paths. State required behavior or
-a minimal correction when known; do not invent an implementation.
+a minimal correction when known; do not invent an implementation. When the correction
+is small, self-contained, and verified, prepare a suggested change anchored to the
+exact replaced lines in the inline comment. When a suggestion would be unsafe,
+unanchorable, or incomplete, state the required behavior instead and say why no
+suggestion is offered.
 
 Use impact to distinguish feedback:
 

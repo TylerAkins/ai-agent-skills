@@ -28,17 +28,36 @@ instead of holding it in chat or posting a separate conversation comment.
 
 ## Suggested Changes
 
-Offer a suggested-change block when the correction is small, self-contained, and
-fully supported by verified behavior and repository conventions. The replacement
+For every finding with a small, self-contained correction that verified behavior and
+repository conventions support, include a suggested-change block. The replacement
 must be exact for the selected diff range, preserve surrounding contracts, and be
 safe to apply as a single edit. Do not turn an uncertain diagnosis, broad refactor,
-or question about intended behavior into a suggested change. A suggestion does not
-lower the blocker evidence bar or change the review verdict by itself.
+or question about intended behavior into a suggested change. If a correction is
+possible but not safe to suggest, state the required behavior in the comment and say
+why no suggestion is offered. A suggestion does not lower the blocker evidence bar or
+change the review verdict by itself.
 
-Place the replacement in a `suggestion` fence in the inline comment. Include no
-placeholder text or omitted lines inside the fence. The selected comment range must
-match the lines the suggestion replaces. Explain the defect and consequence outside
-the fence when they are not already clear from the comment.
+A suggestion only gets the apply button when it is an inline review comment on the
+lines it replaces. Anchor it with an inline diff comment, not the review body, a
+file-level comment, or a separate issue comment. Use the reviewed head SHA as
+`commit_id`, and use `line` plus `side` rather than the deprecated diff `position`.
+For a single line, `line` is the new-file line number and `side` is `RIGHT`. For
+multiple lines, set `start_line` to the first new-file line and `start_side` to
+`RIGHT`; set `line` to the last new-file line and `side` to `RIGHT`. The selected
+range must exactly cover every line replaced by the block and every line must appear
+in the reviewed diff on the right side. Do not target a deleted line with `LEFT`;
+GitHub does not apply suggestions on deleted lines. If the replacement needs lines
+outside the diff, or the range cannot be anchored exactly, omit the suggestion and
+state the required behavior. Submit the review; suggestions in a pending review do
+not show the apply button.
+
+Place the replacement in a `suggestion` fence in the inline comment. Use one
+suggestion block per comment and include no placeholder text, prose explanation, or
+omitted lines inside the fence. The fence must contain the complete replacement for
+the selected range, not a partial patch, and it must change at least one selected
+line. GitHub derives the apply button from the fence and the comment's diff range;
+there is no separate suggestion flag in the API. Explain the defect and consequence
+outside the fence when they are not already clear from the comment.
 
 For example, after verifying that a nil value must be skipped:
 
@@ -49,8 +68,9 @@ if value == nil {
 ```
 
 Treat the suggested replacement as a proposed correction and verify it with the
-same evidence duty as the finding. Do not claim it was applied or tested unless that
-occurred. Include the complete suggestion text and its inline destination in the
+same evidence duty as the finding. Check that it applies to the reviewed head and
+does not break the surrounding code. Do not claim it was applied or tested unless
+that occurred. Include the complete suggestion text and its inline destination in the
 exact draft shown for approval. Never apply a suggestion to the candidate or PR
 branch as part of review.
 
@@ -117,9 +137,10 @@ Do not create pending reviews or upload pending inlines before approval.
 
 Use the available GitHub connector or CLI without expanding publication scope.
 Serialize approved payloads rather than interpolating comment text into shell code.
-Validate event, body, reviewed SHA, paths, side, lines, and ranges against the
-reviewed diff. Use the reviewed head SHA as `commit_id`; acknowledge that the remote
-branch can change between validation and submission.
+Validate event, body, reviewed SHA, paths, sides, lines, and ranges against the
+reviewed diff, including `start_line` and `start_side` for each multi-line suggestion.
+Use the reviewed head SHA as `commit_id`; acknowledge that the remote branch can change
+between validation and submission.
 
 After posting, retrieve the resulting review and comments to verify actual text,
 event, SHA, and locations. If a response fails ambiguously, check whether the post
