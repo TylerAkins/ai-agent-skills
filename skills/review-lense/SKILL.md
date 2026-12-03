@@ -35,7 +35,7 @@ can still inform a tentative prediction, but it is not complete history.
    merged PR does not show by itself that the reviewer withdrew or accepted a concern.
 2. Test each plausible prediction against the current diff, surrounding code, and
    actual consumers. Verify technical validity using the finding bar and rubric in
-   [code-review](../code-review/SKILL.md). Drop disproven concerns; label unverified
+   [ai-code-review](../ai-code-review/SKILL.md). Drop disproven concerns; label unverified
    concerns as questions. Do not suppress defects absent from the reviewer's history.
 3. Record two separate judgments: historical support that this reviewer may comment,
    and current evidence that the code has a defect. Use qualitative support such as

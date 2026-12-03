@@ -14,7 +14,7 @@ and respecting the actions you authorized.
 ```text
 Use agent-planning to plan this feature. Do not implement it yet.
 Use root-cause-debug to reproduce and fix this failure.
-Use code-review to review my changes against main without editing files.
+Use ai-code-review to review my changes against main without editing files.
 ```
 
 ## Install
@@ -111,7 +111,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor antigravity-global --mer
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor antigravity-global -Merge
 ```
 
-**Activate and verify:** Start a new session in the matching app, IDE, or CLI. In the app/IDE, inspect skills in **Customizations**; in the CLI, use `/skills reload` and invoke `/code-review`.
+**Activate and verify:** Start a new session in the matching app, IDE, or CLI. In the app/IDE, inspect skills in **Customizations**; in the CLI, use `/skills reload` and invoke `/ai-code-review`.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -140,7 +140,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor antigravity-cli-global -
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor antigravity-cli-global -Merge
 ```
 
-**Activate and verify:** Start a new session in the matching app, IDE, or CLI. In the app/IDE, inspect skills in **Customizations**; in the CLI, use `/skills reload` and invoke `/code-review`.
+**Activate and verify:** Start a new session in the matching app, IDE, or CLI. In the app/IDE, inspect skills in **Customizations**; in the CLI, use `/skills reload` and invoke `/ai-code-review`.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -169,7 +169,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor antigravity-project --pr
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor antigravity-project -Project 'C:/path/to/project' -Merge
 ```
 
-**Activate and verify:** Start a new session in the matching app, IDE, or CLI. In the app/IDE, inspect skills in **Customizations**; in the CLI, use `/skills reload` and invoke `/code-review`.
+**Activate and verify:** Start a new session in the matching app, IDE, or CLI. In the app/IDE, inspect skills in **Customizations**; in the CLI, use `/skills reload` and invoke `/ai-code-review`.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -198,7 +198,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor claude
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor claude
 ```
 
-**Activate and verify:** Launch each session with `claude --plugin-dir "$HOME/.local/share/ai-agent-skills/claude"` in Bash or `claude --plugin-dir "$env:USERPROFILE/.local/share/ai-agent-skills/claude"` in PowerShell. Confirm `/ai-agent-skills:code-review` is available.
+**Activate and verify:** Launch each session with `claude --plugin-dir "$HOME/.local/share/ai-agent-skills/claude"` in Bash or `claude --plugin-dir "$env:USERPROFILE/.local/share/ai-agent-skills/claude"` in PowerShell. Confirm `/ai-agent-skills:ai-code-review` is available.
 
 After updating, repeat activation and refresh/reinstall the plugin if its cached copy is stale.
 
@@ -227,7 +227,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor claude-global --merge
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor claude-global -Merge
 ```
 
-**Activate and verify:** Start a new Claude Code session in the relevant project and invoke `/code-review`. Global native installs honor an absolute `CLAUDE_CONFIG_DIR` when set.
+**Activate and verify:** Start a new Claude Code session in the relevant project and invoke `/ai-code-review`. Global native installs honor an absolute `CLAUDE_CONFIG_DIR` when set.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -256,7 +256,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor claude-project --project
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor claude-project -Project 'C:/path/to/project' -Merge
 ```
 
-**Activate and verify:** Start a new Claude Code session in the relevant project and invoke `/code-review`. Global native installs honor an absolute `CLAUDE_CONFIG_DIR` when set.
+**Activate and verify:** Start a new Claude Code session in the relevant project and invoke `/ai-code-review`. Global native installs honor an absolute `CLAUDE_CONFIG_DIR` when set.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -343,7 +343,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor codex-global --merge
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor codex-global -Merge
 ```
 
-**Activate and verify:** Start a new Codex session in the relevant project. Run `/skills` or use `$code-review` to confirm discovery.
+**Activate and verify:** Start a new Codex session in the relevant project. Run `/skills` or use `$ai-code-review` to confirm discovery.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -372,7 +372,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor codex-skills --project /
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor codex-skills -Project 'C:/path/to/project' -Merge
 ```
 
-**Activate and verify:** Start a new Codex session in the relevant project. Run `/skills` or use `$code-review` to confirm discovery.
+**Activate and verify:** Start a new Codex session in the relevant project. Run `/skills` or use `$ai-code-review` to confirm discovery.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -401,7 +401,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor copilot-global --merge
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor copilot-global -Merge
 ```
 
-**Activate and verify:** Open the target project in your Copilot host and start a new session. Request `code-review` and inspect skill activity. Cloud agents need repository-hosted skills; local personal files do not reach them automatically.
+**Activate and verify:** Open the target project in your Copilot host and start a new session. Request `ai-code-review` and inspect skill activity. Cloud agents need repository-hosted skills; local personal files do not reach them automatically.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -430,7 +430,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor copilot-skills --project
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor copilot-skills -Project 'C:/path/to/project' -Merge
 ```
 
-**Activate and verify:** Open the target project in your Copilot host and start a new session. Request `code-review` and inspect skill activity. Cloud agents need repository-hosted skills; local personal files do not reach them automatically.
+**Activate and verify:** Open the target project in your Copilot host and start a new session. Request `ai-code-review` and inspect skill activity. Cloud agents need repository-hosted skills; local personal files do not reach them automatically.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -488,7 +488,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor cursor-global --merge
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor cursor-global -Merge
 ```
 
-**Activate and verify:** Start a new session and check **Customize > Skills**. Request `code-review` and inspect skill activity.
+**Activate and verify:** Start a new session and check **Customize > Skills**. Request `ai-code-review` and inspect skill activity.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -517,7 +517,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor gemini-global --merge
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor gemini-global -Merge
 ```
 
-**Activate and verify:** Run `/skills reload` and `/skills list` in Gemini CLI. Request `code-review`; approve access to the skill directory when prompted.
+**Activate and verify:** Run `/skills reload` and `/skills list` in Gemini CLI. Request `ai-code-review`; approve access to the skill directory when prompted.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -546,7 +546,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor gemini-project --project
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor gemini-project -Project 'C:/path/to/project' -Merge
 ```
 
-**Activate and verify:** Run `/skills reload` and `/skills list` in Gemini CLI. Request `code-review`; approve access to the skill directory when prompted.
+**Activate and verify:** Run `/skills reload` and `/skills list` in Gemini CLI. Request `ai-code-review`; approve access to the skill directory when prompted.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -633,7 +633,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor opencode-global --merge
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor opencode-global -Merge
 ```
 
-**Activate and verify:** Start a new OpenCode session in the relevant project. Request `code-review` and inspect the `skill` tool activity.
+**Activate and verify:** Start a new OpenCode session in the relevant project. Request `ai-code-review` and inspect the `skill` tool activity.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -662,7 +662,7 @@ bash scripts/install-ai-agent-skills.sh update --flavor opencode-project --proje
 ./scripts/install-ai-agent-skills.ps1 -Action Update -Flavor opencode-project -Project 'C:/path/to/project' -Merge
 ```
 
-**Activate and verify:** Start a new OpenCode session in the relevant project. Request `code-review` and inspect the `skill` tool activity.
+**Activate and verify:** Start a new OpenCode session in the relevant project. Request `ai-code-review` and inspect the `skill` tool activity.
 
 After updating, repeat the discovery check in a fresh session.
 
@@ -1164,7 +1164,7 @@ example, or browse the skills below for a focused task.
 
 | Skill | Use it to |
 | --- | --- |
-| [code-review](skills/code-review/SKILL.md) | Review code, plans, and pull requests against evidence. |
+| [ai-code-review](skills/ai-code-review/SKILL.md) | Review code, plans, and pull requests against evidence. |
 | [address-feedback](skills/address-feedback/SKILL.md) | Verify pull request feedback, repair supported issues, and draft replies. |
 | [review-lense](skills/review-lense/SKILL.md) | Predict reviewer preferences without substituting for correctness review. |
 | [jira-tickets](skills/jira-tickets/SKILL.md) | Read Jira issues and preserve ADF formatting for authorized writes. |

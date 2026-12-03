@@ -105,7 +105,7 @@ establish provider semantics, permissions, or deployment correctness.
 
 Report local validation separately from a remote run, tying results to the candidate
 SHA and event. State untested triggers, unavailable settings, and deployment limits.
-Use [code-review](../code-review/SKILL.md) for consequential trust or release changes
+Use [ai-code-review](../ai-code-review/SKILL.md) for consequential trust or release changes
 when independent review is available and authorized. Commit and push only through
 authorized [git-delivery](../git-delivery/SKILL.md); do not trigger deployments as
 a side effect of verification without applicable authorization.

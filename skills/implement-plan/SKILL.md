@@ -90,7 +90,7 @@ develops. Update affected documentation through
 when the behavior or setup changes. Keep temporary diagnostics out of the final diff.
 
 For a high-risk task with interacting state transitions, run a focused read-only
-[code-review](../code-review/SKILL.md) on its completed delta after relevant checks
+[ai-code-review](../ai-code-review/SKILL.md) on its completed delta after relevant checks
 pass and before dependent tasks proceed. Verify the fix against its trigger, then
 search the full candidate and affected callers for sibling instances of the same
 failure pattern. This targeted review does not replace final whole-candidate review;
@@ -119,7 +119,7 @@ todo list or passing unrelated suite does not establish requirement coverage.
 
 ## 4. Independently review the complete candidate
 
-Final independent [code-review](../code-review/SKILL.md) is a required step unless
+Final independent [ai-code-review](../ai-code-review/SKILL.md) is a required step unless
 the user explicitly skips it. Use a fresh read-only reviewer when available and
 permitted by the host. Supply repository instructions, source requirements and
 accepted decisions, comparison base, and exact candidate including working/untracked

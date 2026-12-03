@@ -89,7 +89,7 @@ link a repository-root path such as `skills/<skill-name>/SKILL.md`. Surface an
 unavailable required skill rather than implying it was used. Include this handoff:
 
 > Once implementation is authorized, execute this plan using `implement-plan`,
-> including meaningful verification, final independent `code-review`, and affected
+> including meaningful verification, final independent `ai-code-review`, and affected
 > checks and independent re-review after material repairs. Commit and push only
 > when explicitly authorized. Report unavailable independent review as incomplete.
 

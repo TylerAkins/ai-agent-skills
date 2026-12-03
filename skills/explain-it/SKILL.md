@@ -79,7 +79,7 @@ interactive teaching. Re-explain with a different example when they indicate con
 
 Use [technical-documentation](../technical-documentation/SKILL.md) when the requested
 artifact is a maintained guide, reference, or decision record. Use
-[code-review](../code-review/SKILL.md) for a correctness verdict and
+[ai-code-review](../ai-code-review/SKILL.md) for a correctness verdict and
 [root-cause-debug](../root-cause-debug/SKILL.md) for diagnosis or repair. Explaining
 code does not silently expand into reviewing, debugging, or implementing it.
 

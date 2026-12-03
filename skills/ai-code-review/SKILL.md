@@ -1,5 +1,5 @@
 ---
-name: code-review
+name: ai-code-review
 description: >-
   Review local diffs, branches, implementation plans, or GitHub pull requests
   against requirements and repository evidence. Use for requested code or plan
@@ -7,7 +7,7 @@ description: >-
   reviews only after approval of the exact verdict, text, and locations.
 ---
 
-# Code Review
+# AI Code Review
 
 ## 1. Establish scope and intent
 

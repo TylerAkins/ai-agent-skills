@@ -108,6 +108,6 @@ or an authorized test environment. If browser access is unavailable, state exact
 what remains unverified rather than calling the interface visually validated.
 
 Report actual changes, tested flows/viewports, and material limits. Use
-[code-review](../code-review/SKILL.md) when independent review is warranted,
+[ai-code-review](../ai-code-review/SKILL.md) when independent review is warranted,
 available, and authorized. Commit, push, and publication use authorized
 [git-delivery](../git-delivery/SKILL.md).

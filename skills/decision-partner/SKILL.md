@@ -72,7 +72,7 @@ Use a small prototype, source check, representative example, or reversible exper
 when it can settle uncertainty within authorization. Do not turn discovery into
 an unrequested implementation, production experiment, or external message.
 For consequential plans/code needing independent technical review, use
-[code-review](../code-review/SKILL.md) when available and authorized. Supply raw
+[ai-code-review](../ai-code-review/SKILL.md) when available and authorized. Supply raw
 intent and evidence without your preferred conclusions. Verify reviewer claims;
 do not require agents or cross-model offers for every decision, and do not label
 self-questioning independent review.
