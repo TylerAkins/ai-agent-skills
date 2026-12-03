@@ -83,12 +83,19 @@ preview environment. Check the affected flow, rendered state, and relevant conso
 or network failures. Browser checks do not prove all async interleavings; report
 unavailable safe tooling or environments as coverage limits.
 
-For GitHub, record your own findings and gaps before reading earlier reviews.
-Retrieve review bodies, every paginated thread and nested reply, and conversation
-comments. Verify prior findings against the candidate; distinguish independently
-found issues from those found through prior feedback. Deduplicate comments while
-retaining valid unresolved blockers. Partial retrieval or open-thread counts do not
-establish feedback coverage.
+For GitHub, record your own findings and gaps before reading earlier reviews, then
+build a complete feedback inventory from live metadata. Retrieve every review body,
+every paginated review thread and nested reply, review comments outside threads,
+conversation comments, and the author's responses. Include resolved, unresolved,
+outdated, and minimized threads. For each item, record its author, location, status,
+exact claim, whether the candidate addresses it, and whether it remains valid.
+Paginate until the API returns no more items; counts, badges, and UI summaries do not
+prove coverage. Verify prior findings against the candidate, distinguish independently
+found issues from those found through prior feedback, and deduplicate comments while
+retaining valid unresolved blockers. A changed line does not by itself resolve a
+thread, and a resolved thread is evidence to recheck, not proof the issue is fixed.
+Carry still-valid open blockers and unanswered questions into the verdict and the
+draft review body.
 
 ### Phase 2: Mandatory Adversarial Verification
 
@@ -183,6 +190,12 @@ event is `COMMENT`; use `REQUEST_CHANGES` only when a verified blocker also exis
 Incomplete coverage prevents approval. For GitHub, write the review body in the
 reviewer's voice, put the investigation report in chat, and put finding evidence and
 consequences inline or in the body when no truthful inline anchor exists.
+
+Before presenting any review draft, fact-check the exact text against the candidate.
+Verify every factual claim, finding severity, count, location, suggested replacement,
+verdict, and statement about existing threads or prior reviews. Correct unsupported
+text and repeat the audit until it passes. Report material unresolved limits in chat.
+For GitHub, use the [pre-publication audit](references/github-review.md#fact-check-the-exact-draft).
 
 ## 3. Deliver concise feedback
 

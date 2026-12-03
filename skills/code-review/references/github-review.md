@@ -74,6 +74,18 @@ that occurred. Include the complete suggestion text and its inline destination i
 exact draft shown for approval. Never apply a suggestion to the candidate or PR
 branch as part of review.
 
+## Open Threads and Prior Feedback
+
+Use the complete feedback inventory from the main review procedure before drafting.
+Account for every open thread, not only blockers: reference it in the draft, or record
+why it no longer applies. Reply only with separate authorization. Every still-valid
+open blocker or unanswered question must appear in the verdict and the draft. Reference
+the existing thread instead of posting a duplicate. If a thread was addressed, verify
+the repair against the candidate and say so only when the evidence supports it. If a
+thread is outdated, confirm whether the current head still contains the defect before
+treating it as resolved. Resolved threads do not count as feedback coverage on their
+own.
+
 ## Review Body
 
 Resolve the PR author and authenticated poster from live metadata. Prefix the body
@@ -116,6 +128,36 @@ skill as private unless explicitly requested and factually supported. Only a dir
 user request for a different published format overrides this contract; ordinary
 posting approval does not.
 
+## Fact-check the Exact Draft
+
+Before presenting the draft, re-read every sentence, inline comment, and suggested
+change against the candidate. For each factual claim, identify the file, symbol,
+runtime path, test, or API response that supports it and check it again. Fix or
+remove anything unsupported, then repeat the audit. Confirm:
+
+- The event and verdict match the retained findings. Required findings are not
+  described as optional or as nits, and nits are not described as blocking.
+- The body's counts and feedback types match the actual inline comments, threads, and
+  suggestions, including every `nit:`. Every retained nit appears in the draft.
+- Author handle, PR number, head SHA, base SHA, paths, sides, line numbers, and ranges
+  match the reviewed diff and live metadata.
+- Each suggested change is an inline diff comment anchored to exactly the selected
+  lines on the right side, uses the reviewed head SHA as `commit_id`, and includes
+  `start_line` and `start_side` for a multi-line range. It preserves surrounding
+  contracts and is valid for the repository. Apply or compile-check it in an isolated
+  copy when practical.
+- No sentence claims a test, command, check, behavior, or publication that did not
+  occur.
+- Every open review thread and every conversation comment that states a requirement or
+  finding is accounted for in the verdict or body, or is explicitly determined
+  irrelevant with evidence. Replies, thread resolutions, and re-review requests remain
+  separately authorized. No duplicate comment was added.
+- The exact final text follows the writing rules and contains no stale or unsupported
+  statement.
+
+Report the audit outcome briefly in chat with the draft, including any material
+limits. If any check fails, the draft is not ready to present.
+
 ## Approval and Publication
 
 Use read-only API calls to gather review evidence as needed. Before any external
@@ -123,11 +165,11 @@ write, present the exact event or action, text, and destination, and obtain user
 confirmation under [anti-ai-writing](../../anti-ai-writing/SKILL.md). A request to
 review a PR does not authorize publication.
 
-Present the exact event, body, every inline or thread reply, and its destination.
-When publication is requested or a posting draft is being offered, ask
-“Would you like me to post this review?” and wait for approval. For drafting-only
-requests, keep the draft local or in chat without prompting to post. Exclude
-incomplete destinations or unsupported examples from approval requests.
+Present the exact event, body, every inline or thread reply, its destination, and the
+completed audit outcome. When publication is requested or a posting draft is being
+offered, ask “Would you like me to post this review?” and wait for approval. For
+drafting-only requests, keep the draft local or in chat without prompting to post.
+Exclude incomplete destinations or unsupported examples from approval requests.
 
 Preserve existing approval for unchanged exact text and destinations. Before
 presenting the final draft and immediately before posting, recheck head and base
