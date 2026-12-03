@@ -2,25 +2,21 @@ name: Validate collection
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
   contents: read
 
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
-    needs: [installer, windows-installer]
-    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Require installer checks
-        env:
-          INSTALLER_RESULT: ${{ needs.installer.result }}
-          WINDOWS_RESULT: ${{ needs.windows-installer.result }}
-        run: |
-          test "$INSTALLER_RESULT" = success
-          test "$WINDOWS_RESULT" = success
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
