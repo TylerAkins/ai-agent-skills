@@ -1200,5 +1200,6 @@ example, or browse the skills below for a focused task.
 | Check host discovery, subagents, and evidence limits | [Host compatibility](docs/host-compatibility.md) |
 | Follow a change from planning through review | [Workflow walkthrough](docs/workflow-example.md) |
 | Validate or build host packages | [Packaging reference](docs/plugins.md) |
+| Use the optional personal instructions for every session | [Global instructions](global-instructions/README.md) |
 | Prepare and verify a draft release | [Release guide](docs/releases.md) |
 | Contribute a skill or tooling change | [Contributing](CONTRIBUTING.md) |
