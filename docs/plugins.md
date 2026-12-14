@@ -25,8 +25,9 @@ Skill-only installers select only `skills/`; agent-only installers select only t
 matching `agents/` payload. An archive containing both does not mean both are
 installed by every flavor.
 
-Repository instructions, README/docs, tooling, credentials, and the discovery
-symlink are excluded. Do not install the source checkout as a plugin symlink.
+Repository instructions, the optional `global-instructions/` files, README/docs,
+tooling, credentials, and the discovery symlink are excluded. Do not install the
+source checkout as a plugin symlink.
 Keep portable, Claude, and Cursor manifest names and versions aligned.
 
 ## Validate and build

@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Plan a change, investigate a failure, review code, or prepare a pull request.
-These 23 skills give AI coding agents concrete procedures for checking their work
+These 24 skills give AI coding agents concrete procedures for checking their work
 and respecting the actions you authorized.
 
 [Install](#install) · [Use the skills](#use-the-skills) · [Browse workflows](#browse-the-skills) · [Documentation](#documentation)
@@ -1139,7 +1139,7 @@ example, or browse the skills below for a focused task.
 ## Browse the skills
 
 <details>
-<summary><strong>Browse all 23 skills</strong></summary>
+<summary><strong>Browse all 24 skills</strong></summary>
 
 ### Plan and design
 
@@ -1165,6 +1165,7 @@ example, or browse the skills below for a focused task.
 | Skill | Use it to |
 | --- | --- |
 | [ai-code-review](skills/ai-code-review/SKILL.md) | Review code, plans, and pull requests against evidence. |
+| [ai-code-review-auto-pilot](skills/ai-code-review-auto-pilot/SKILL.md) | Review, repair supported findings, and re-review until clean or a limit stops the loop. |
 | [address-feedback](skills/address-feedback/SKILL.md) | Verify pull request feedback, repair supported issues, and draft replies. |
 | [review-lense](skills/review-lense/SKILL.md) | Predict reviewer preferences without substituting for correctness review. |
 | [jira-tickets](skills/jira-tickets/SKILL.md) | Read Jira issues and preserve ADF formatting for authorized writes. |
@@ -1199,5 +1200,6 @@ example, or browse the skills below for a focused task.
 | Check host discovery, subagents, and evidence limits | [Host compatibility](docs/host-compatibility.md) |
 | Follow a change from planning through review | [Workflow walkthrough](docs/workflow-example.md) |
 | Validate or build host packages | [Packaging reference](docs/plugins.md) |
+| Use the optional personal instructions for every session | [Global instructions](global-instructions/README.md) |
 | Prepare and verify a draft release | [Release guide](docs/releases.md) |
 | Contribute a skill or tooling change | [Contributing](CONTRIBUTING.md) |

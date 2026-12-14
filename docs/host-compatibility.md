@@ -217,6 +217,8 @@ updater preserves unrelated entries and rejects invalid JSON.
 
 User and repository instruction files remain under their owner's control. Do not
 install this repository's `AGENTS.md` elsewhere as generic host instructions.
+The optional [global instructions](../global-instructions/README.md) are source
+files that users point at or copy themselves; no flavor installs them.
 Source/package/installer checks establish file contracts, not model compliance.
 
 ## Behavioral evidence and limits
