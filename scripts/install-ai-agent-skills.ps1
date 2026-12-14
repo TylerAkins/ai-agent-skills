@@ -182,7 +182,7 @@ if ($hadDestination) {
 Write-Output "Action: $Action`nFlavor: $Flavor`nDestination: $destination"
 if ($DryRun) { Write-Output 'Dry run: no downloads or changes.'; return }
 if ($hadDestination -and -not $Yes) {
-    if ((Read-Host "Replace/merge files at $destination? [y/N]") -notin @('y', 'yes')) { throw 'Cancelled.' }
+    if ((Read-Host "Replace/merge files at ${destination}? [y/N]") -notin @('y', 'yes')) { throw 'Cancelled.' }
 }
 $work = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString())
 [void][IO.Directory]::CreateDirectory($work)

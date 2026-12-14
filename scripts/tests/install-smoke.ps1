@@ -54,7 +54,8 @@ try {
         $sums | Set-Content -LiteralPath (Join-Path $Fixtures 'SHA256SUMS') -Encoding utf8NoBOM
     }
     $downloadState = @{ Root = $Fixtures; FailCatalogWrite = $false; LockCatalog = $false; CatalogPath = $null; LockStream = $null }
-    # Mock only HTTP and one catalog-write failure; execute filesystem/JSON/hash code for real.
+    $promptState = @{ Answer = 'y'; Text = $null }
+    # Mock only HTTP, one catalog-write failure, and the confirmation prompt; execute filesystem/JSON/hash code for real.
     function global:Invoke-WebRequest {
         param([string]$Uri, [string]$OutFile, [int]$TimeoutSec)
         if ($TimeoutSec -le 0) { throw 'Expected a bounded download timeout.' }
@@ -78,7 +79,12 @@ try {
             }
         }
     }
-    foreach ($mock in @('Invoke-WebRequest', 'Invoke-RestMethod', 'Set-Content')) {
+    function global:Read-Host {
+        param([string]$Prompt)
+        $promptState.Text = $Prompt
+        return $promptState.Answer
+    }
+    foreach ($mock in @('Invoke-WebRequest', 'Invoke-RestMethod', 'Set-Content', 'Read-Host')) {
         $body = (Get-Item "Function:$mock").ScriptBlock.GetNewClosure()
         Set-Item -Path "Function:global:$mock" -Value $body
     }
@@ -374,6 +380,19 @@ try {
     Test-InstallerFailure @{ Action = 'Update'; Flavor = 'codex-desktop'; HomeDirectory = $testHome; Yes = $true } 'JSON'
     Test-Condition ((Get-Content -LiteralPath $catalog -Raw).Trim() -eq 'not-json') 'Invalid catalog overwritten.'
     & $installer -Action Update -Flavor cursor -HomeDirectory $testHome -DryRun
+    $promptHome = Join-Path $work 'prompt-home'
+    $promptOptions = @{ Action = 'Update'; Flavor = 'opencode-global'; HomeDirectory = $promptHome; Merge = $true }
+    $promptDestination = Join-Path $promptHome '.config/opencode/skills'
+    & $installer @promptOptions
+    $promptSkill = Join-Path $promptDestination 'test-authoring/SKILL.md'
+    Set-Content -LiteralPath $promptSkill -Value 'Old content' -Encoding utf8NoBOM
+    $promptState.Answer = 'n'
+    Test-InstallerFailure $promptOptions 'Cancelled.'
+    Test-Condition ($promptState.Text -eq "Replace/merge files at ${promptDestination}? [y/N]") 'Confirmation prompt is malformed.'
+    Test-Condition ((Get-Content -LiteralPath $promptSkill -Raw).Trim() -eq 'Old content') 'Declined confirmation changed installed skills.'
+    $promptState.Answer = 'y'
+    & $installer @promptOptions
+    Test-Condition ((Get-Content -LiteralPath $promptSkill -Raw) -match 'name: test-authoring') 'Accepted confirmation did not update skills.'
     # Junction creation is available without Developer Mode on Windows.
     if ($IsWindows) {
         $aliasPath = Join-Path $work 'project-alias'
@@ -385,6 +404,6 @@ try {
 } finally {
     $env:COPYFILE_DISABLE = $originalCopyfileSetting
     $env:CLAUDE_CONFIG_DIR = $originalClaudeConfigDir
-    Remove-Item Function:\Invoke-WebRequest, Function:\Invoke-RestMethod, Function:\Set-Content -ErrorAction SilentlyContinue
+    Remove-Item Function:\Invoke-WebRequest, Function:\Invoke-RestMethod, Function:\Set-Content, Function:\Read-Host -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath $work -Recurse -Force
 }
