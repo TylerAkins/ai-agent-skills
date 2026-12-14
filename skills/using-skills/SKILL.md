@@ -43,6 +43,7 @@ not install dependencies, authorize actions, or spawn agents. Read
 | Write source-derived technical guides, references, or decision records | [technical-documentation](../technical-documentation/SKILL.md) |
 | Build or improve UI | [frontend-engineering](../frontend-engineering/SKILL.md) |
 | Review code, plans, or PRs | [ai-code-review](../ai-code-review/SKILL.md) |
+| Review, repair supported findings, and re-review until clean or limited | [ai-code-review-auto-pilot](../ai-code-review-auto-pilot/SKILL.md) |
 | Address existing PR feedback | [address-feedback](../address-feedback/SKILL.md) |
 | Predict a reviewer's preferences | [review-lense](../review-lense/SKILL.md) |
 | Commit, push, or prepare PR descriptions | [git-delivery](../git-delivery/SKILL.md) |
@@ -53,8 +54,11 @@ not install dependencies, authorize actions, or spawn agents. Read
 
 Keep each skill's boundary: planning does not implement; review does not repair;
 preference prediction does not establish correctness; CI configuration does not
-establish release readiness; a draft does not authorize publication. The calling
-workflow resumes already-authorized work after a supporting skill finishes.
+establish release readiness; a draft does not authorize publication. In the
+auto-pilot loop, ai-code-review still supplies read-only findings and the
+session running the loop makes the authorized repairs between reviews. The
+calling workflow resumes already-authorized work after a supporting skill
+finishes.
 
 For an accepted Plan-to-Build request, use implement-plan as the coordinator;
 writing-clean-simple-code and domain skills support it rather than replacing its
