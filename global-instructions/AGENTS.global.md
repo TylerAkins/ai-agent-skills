@@ -93,3 +93,12 @@ Use `using-skills` when skill selection is ambiguous or workflows overlap.
 - List skills used as a comma-delimited list. For each skill, name the linked reference files you read, or `none`, for example `Skills used: git-delivery (references/pr-description.md), anti-ai-writing (none)`.
 - If no skills were used, state `Skills used: None`.
 - Keep summaries focused on outcomes, changes, verification, and blockers.
+
+## 8. Skill Audit
+
+Before the final commit, or before reporting code-complete when nothing will be committed, audit skill use for any task that changed files:
+
+1. Check the session transcript, not memory, for which skills and linked files were opened, and when.
+2. Show a table with columns for skill, required by, loaded before the work it governs, linked files read to the end, and reloaded after compaction.
+3. For each gap, load the skill or file now, check the finished work against it, and fix what it finds within the authorized scope.
+4. Report remaining gaps plainly. Never list a skill or file as read without evidence.
