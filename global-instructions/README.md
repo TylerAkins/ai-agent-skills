@@ -1,20 +1,19 @@
 # Global agent instructions (optional)
 
 `AGENTS.global.md` holds personal instructions that load in every session:
-discovery, skill use, engineering rules, authorization limits, a skill audit, a
-default delivery workflow, and a response format. `CLAUDE.global.md` is the Claude
-Code variant. It imports `AGENTS.global.md` and adds one Claude Code rule.
+discovery, skill use, authorization limits, a skill audit, a delivery workflow,
+and a response format. `CLAUDE.global.md` is the Claude Code variant. It imports
+`AGENTS.global.md` and adds one Claude Code rule.
 
 No installer flavor installs these files, and no host package includes them.
 Use them only if you want them. The host documentation was consulted on
 December 14, 2026.
 
-The instructions require eleven skills from this collection: `using-skills`,
-`readme-design`, and the nine named under "Mandatory skill triggers". Where those
-skills are not installed, the agent will report them as missing. With the Claude
-Code plugin flavor, skills have scoped names such as
-`ai-agent-skills:ai-code-review`; a bare name in the instructions may not resolve
-there.
+The instructions require ten skills from this collection: `using-skills` and
+the nine named under "Mandatory skill triggers". Where those skills are not
+installed, the agent will report them as missing. With the Claude Code plugin
+flavor, skills have scoped names such as `ai-agent-skills:ai-code-review`; a
+bare name in the instructions may not resolve there.
 
 ## File names
 
