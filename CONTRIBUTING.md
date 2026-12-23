@@ -76,10 +76,12 @@ The analyzer handles `.ps1`; ShellCheck does not. Keep platform-specific wrapper
 clearly separated and shared logic in Go where practical. Add isolated behavioral
 coverage and native runners when adding a platform implementation.
 
-The [validation workflow](.github/workflows/validate.yml) runs installer checks on
-macOS, Linux, and Windows, then source/package validation. Its Go output is verbose;
-use the running Actions job or `gh run watch <run-id>` to monitor an actual CI run.
-Local results do not establish that CI passed.
+The [validation workflow](.github/workflows/validate.yml) runs source/package
+validation on every change and runs installer checks on Linux and Windows when
+scripts, packaging code, packaged content, or the workflow change. It runs the
+Bash installer check on macOS when shell installer scripts change. Its Go output
+is verbose; use the running Actions job or `gh run watch <run-id>` to monitor an
+actual CI run. Local results do not establish that CI passed.
 
 For host tests, record the prompt, host/version, revision, visible skill activity,
 result, and limits. File placement and structural checks do not prove selection

@@ -13,6 +13,52 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      installers: ${{ steps.filter.outputs.installers }}
+      macos: ${{ steps.filter.outputs.macos }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Detect installer-relevant changes
+        id: filter
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = pull_request ]; then
+            files=$(git diff --name-only "$PR_BASE...$PR_HEAD")
+          else
+            if [ -z "$PUSH_BEFORE" ] || [ "$PUSH_BEFORE" = 0000000000000000000000000000000000000000 ] || ! git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+              files=$(git diff-tree --no-commit-id --name-only -r --root "$GITHUB_SHA")
+            else
+              files=$(git diff --name-only "$PUSH_BEFORE" "$GITHUB_SHA")
+            fi
+          fi
+          installers=false
+          macos=false
+          while IFS= read -r file; do
+            case "$file" in
+              scripts/*|internal/*|cmd/*|skills/*|agents/*|rules/*|go.mod|go.sum|plugin.json|.claude-plugin/*|.cursor-plugin/*|.github/workflows/validate.yml)
+                installers=true ;;
+            esac
+            case "$file" in
+              scripts/*.sh)
+                macos=true ;;
+            esac
+          done <<< "$files"
+          printf 'Installer checks needed: %s\n' "$installers"
+          printf 'macOS installer check needed: %s\n' "$macos"
+          printf 'installers=%s\nmacos=%s\n' "$installers" "$macos" >> "$GITHUB_OUTPUT"
+
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -73,13 +119,11 @@ jobs:
 
 
   installer:
-    name: Installer (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    needs: changes
+    if: needs.changes.outputs.installers == 'true'
+    name: Installer (ubuntu-latest)
+    runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
     permissions:
       contents: read
     steps:
@@ -94,12 +138,35 @@ jobs:
         shell: bash
         run: |
           if ! command -v jq >/dev/null; then
-            if [ "$RUNNER_OS" = macOS ]; then
-              brew install jq
-            else
-              sudo apt-get update
-              sudo apt-get install --yes jq
-            fi
+            sudo apt-get update
+            sudo apt-get install --yes jq
+          fi
+      - name: Exercise installation and update behavior
+        shell: bash
+        run: bash scripts/tests/install-smoke.sh
+
+
+  macos-installer:
+    needs: changes
+    if: needs.changes.outputs.macos == 'true'
+    name: Installer (macos-latest)
+    runs-on: macos-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Ensure jq is available
+        shell: bash
+        run: |
+          if ! command -v jq >/dev/null; then
+            brew install jq
           fi
       - name: Exercise installation and update behavior
         shell: bash
@@ -108,6 +175,8 @@ jobs:
 
   windows-installer:
     name: Installer (Windows)
+    needs: changes
+    if: needs.changes.outputs.installers == 'true'
     runs-on: windows-latest
     timeout-minutes: 15
     permissions:
