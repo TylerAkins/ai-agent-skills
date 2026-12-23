@@ -77,10 +77,11 @@ clearly separated and shared logic in Go where practical. Add isolated behaviora
 coverage and native runners when adding a platform implementation.
 
 The [validation workflow](.github/workflows/validate.yml) runs source/package
-validation on every change and runs installer checks on Linux, macOS, and Windows
-when scripts, packaging code, packaged content, or the workflow change. Its Go
-output is verbose; use the running Actions job or `gh run watch <run-id>` to
-monitor an actual CI run. Local results do not establish that CI passed.
+validation on every change and runs installer checks on Linux and Windows when
+scripts, packaging code, packaged content, or the workflow change. It runs the
+Bash installer check on macOS when shell installer scripts change. Its Go output
+is verbose; use the running Actions job or `gh run watch <run-id>` to monitor an
+actual CI run. Local results do not establish that CI passed.
 
 For host tests, record the prompt, host/version, revision, visible skill activity,
 result, and limits. File placement and structural checks do not prove selection
